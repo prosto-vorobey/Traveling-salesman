@@ -1,16 +1,10 @@
 namespace travelingSalesman;
 
-public class MultiLevelSearcher(IClusteringStrategy clusteringStrategy)
+public class MultiLevelSearcher(IReductionStrategy reductionStrategy)
 {
-    private readonly IClusteringStrategy _clusteringStrategy = clusteringStrategy;
     public void Search()
     {
-        
-    }
-
-    public void Clustering()
-    {
-        _clusteringStrategy.GetClusters();
+        var points = reductionStrategy.GetPoints();
         
     }
     

@@ -1,7 +1,8 @@
 ﻿namespace travelingSalesman;
 
-public class ClusteringSplitter(int count)
+public class ClusteringSplitter(IPoint[] points, int count)
 {
+    private readonly float[,] _distances = points.GetDistances();
     private readonly List<int> _clustersStartPointIndexes = [];
     
     public Cluster[] Split()
@@ -11,19 +12,21 @@ public class ClusteringSplitter(int count)
             FillStartIndexes();
             while (_clustersStartPointIndexes.Count < count)
             {
-                _clustersStartPointIndexes.Add(Data.Instance.Distances.MaxDistancedPointIndex(_clustersStartPointIndexes));
+                AddNewStartPointIndex();
             }
         }
-        return [.. _clustersStartPointIndexes.Select(index => new Cluster(Data.Instance.Points[index]))];
+        return [.. _clustersStartPointIndexes.Select(index => new Cluster(points[index]))];
         
     }
 
     private void FillStartIndexes()
     {
-        var indexes = Data.Instance.Distances.MaxDistancedPointsIndexes();
+        var indexes = _distances.MaxDistancedPointsIndexes();
         _clustersStartPointIndexes.Add(indexes.Item1);
         _clustersStartPointIndexes.Add(indexes.Item2);
         
     }
+    
+    private void AddNewStartPointIndex() => _clustersStartPointIndexes.Add(_distances.MaxDistancedPointIndex(_clustersStartPointIndexes));
     
 }

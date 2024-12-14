@@ -20,9 +20,9 @@ public static class Extensions
     {
         (int, int) result = new();
         var maxDistance = 0.0f;
-        for (var i = 0; i < distances.Length; i++)
+        for (var i = 0; i < distances.GetLength(0); i++)
         {
-            for (var j = 0; j < distances.Length; j++)
+            for (var j = 0; j < distances.GetLength(1); j++)
             {
                 if (distances[i, j] < maxDistance) continue;
                 result = (i, j);
@@ -37,7 +37,7 @@ public static class Extensions
     {
         var result = 0;
         var maxDistance = 0.0f;
-        for (var i = 0; i < distances.Length; i++)
+        for (var i = 0; i < distances.GetLength(0); i++)
         {
             var sum = indexes.Sum(index => distances[i, index]);
             if (sum < maxDistance || indexes.Contains(i)) continue;
