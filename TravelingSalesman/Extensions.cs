@@ -1,0 +1,51 @@
+﻿namespace travelingSalesman;
+
+public static class Extensions
+{
+    public static float[,] GetDistances(this IPoint[] points)
+    {
+        var result = new float[points.Length,points.Length];
+        for (var i = 0; i < points.Length; i++)
+        {
+            for (var j = 0; j < points.Length; i++)
+            {
+                result[i, j] = points[i].DistanceTo(points[j]);
+            }
+        }
+        return result;
+
+    }
+    
+    public static (int, int) MaxDistancedPointsIndexes(this float[,] distances)
+    {
+        (int, int) result = new();
+        var maxDistance = 0.0f;
+        for (var i = 0; i < distances.Length; i++)
+        {
+            for (var j = 0; j < distances.Length; j++)
+            {
+                if (distances[i, j] < maxDistance) continue;
+                result = (i, j);
+                maxDistance = distances[i, j];
+            }
+        }
+        return result;
+        
+    }
+
+    public static int MaxDistancedPointIndex(this float[,] distances, List<int> indexes)
+    {
+        var result = 0;
+        var maxDistance = 0.0f;
+        for (var i = 0; i < distances.Length; i++)
+        {
+            var sum = indexes.Sum(index => distances[i, index]);
+            if (sum < maxDistance || indexes.Contains(i)) continue;
+            result = i;
+            maxDistance = sum;
+        }
+        return result;
+        
+    }
+    
+}

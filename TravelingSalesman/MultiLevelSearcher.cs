@@ -1,11 +1,10 @@
 namespace travelingSalesman;
 
-public class MultiLevelSearcher(Point[] points)
+public class MultiLevelSearcher(IClusteringStrategy clusteringStrategy)
 {
-    private Point[] _points = points;
     public void Search()
     {
-
+        
     }
 
 }
