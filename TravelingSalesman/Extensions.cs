@@ -9,7 +9,7 @@ public static class Extensions
         {
             for (var j = 0; j < points.Length; i++)
             {
-                result[i, j] = points[i].DistanceTo(points[j]);
+                result[i, j] = MathPoints.GetDistance(points[i], points[j]);
             }
         }
         return result;

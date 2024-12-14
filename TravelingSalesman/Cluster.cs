@@ -4,15 +4,20 @@ public record Cluster(IPoint InitPoint) : IPoint
 {
     private readonly List<IPoint> _points = [InitPoint];
 
-    public float X {get; private set;}
-    public float Y {get; private set;}
+    public float X { get; private set; } = InitPoint.X;
+    public float Y { get; private set; } = InitPoint.Y;
 
-    public float DistanceTo(IPoint point) => (float)Math.Sqrt(Math.Pow(X - point.X, 2) + Math.Pow(Y - point.Y, 2)); //TODO: выделить функцию вычисления расстояния в отдельный класс
-    
     public void AddPoint(IPoint point)
     {
         _points.Add(point);
-        //TODO: Пересчитываем центр масс
+        UpdateCenterMass();
+
+    }
+
+    private void UpdateCenterMass()
+    {
+        X = _points.Sum(clusterPoint => clusterPoint.X) / _points.Count;
+        Y = _points.Sum(clusterPoint => clusterPoint.Y) / _points.Count;
 
     }
 
