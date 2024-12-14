@@ -1,31 +1,24 @@
 ﻿namespace travelingSalesman;
 
-public class ScaleClustering(IPoint[] points, int countClusters) : IClusteringStrategy
+public class ScaleClustering(int scale) : IClusteringStrategy
 {
-    private readonly IPoint[] _points = points;
-    private readonly float[,] _distances = points.GetDistances();
-    private readonly List<int> _clustersStartPointIndexes = [];
+    private int _countClusters = 0;
 
-    public Cluster[] GetClusters()
+    private int CountClusters
     {
-        if (_clustersStartPointIndexes.Count == 0)
+        get
         {
-            FillStartIndexes();
-            while (_clustersStartPointIndexes.Count < countClusters)
-            {
-                _clustersStartPointIndexes.Add(_distances.MaxDistancedPointIndex(_clustersStartPointIndexes));
-            }
+            if (_countClusters == 0) _countClusters = Data.Instance.Points.Count / scale;
+            return _countClusters;
         }
-        return [.. _clustersStartPointIndexes.Select(index => new Cluster(_points[index]))];
         
     }
-
-    private void FillStartIndexes()
+    
+    public Cluster[] GetClusters()
     {
-        var indexes = _distances.MaxDistancedPointsIndexes();
-        _clustersStartPointIndexes.Add(indexes.Item1);
-        _clustersStartPointIndexes.Add(indexes.Item2);
+        var result = new ClusteringSplitter(CountClusters).Split();
         
+        return result;
     }
     
 }
