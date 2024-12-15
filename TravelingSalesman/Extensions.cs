@@ -7,8 +7,9 @@ public static class Extensions
     
     public static List<IPoint> Swap(this List<IPoint> points, int index1, int index2)
     {
-        (points[index1], points[index2]) = (points[index2], points[index1]);
-        return points;
+        List<IPoint> result = [..points];
+        (result[index1], result[index2]) = (result[index2], result[index1]);
+        return result;
 
     }
     

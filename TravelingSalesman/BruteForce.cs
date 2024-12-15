@@ -2,17 +2,17 @@
 
 public class BruteForce(List<IPoint> initPoints) : ISearcher
 {
-    private readonly List<IPoint> _bestWay = initPoints; //TODO: посмотреть, не будет ли проблем без клонирования
+    private readonly List<IPoint> _bestWay = [..initPoints];
     private float _bestLengthWay = initPoints.GetLengthWay();
     
     public List<IPoint> Search()
     {
-        RecursivelySearchBestWay(_bestWay, 0);
+        RecursivelySearch(_bestWay, 0);
         return _bestWay;
 
     }
 
-    private void RecursivelySearchBestWay(List<IPoint> points, int startIndex)
+    private void RecursivelySearch(List<IPoint> points, int startIndex) //TODO: Поправить логику алгоритма. Считает неправильно
     {
         for (var i = startIndex; i < points.Count - 1; i++)
         {
@@ -24,11 +24,11 @@ public class BruteForce(List<IPoint> initPoints) : ISearcher
         
     }
 
-    private void CheckNewWay(List<IPoint> way, int currentIndex, int swapIndex)
+    private void CheckNewWay(List<IPoint> points, int currentIndex, int swapIndex)
     {
-        way = way.Swap(currentIndex, swapIndex);
+        var way = points.Swap(currentIndex, swapIndex);
         UpdateBestWay(way);
-        RecursivelySearchBestWay(way, currentIndex + 1);
+        RecursivelySearch(way, currentIndex + 1);
 
     }
 
