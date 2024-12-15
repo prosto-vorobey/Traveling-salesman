@@ -16,7 +16,7 @@ public static class Extensions
 
     }
     
-    public static (int, int) MaxDistancedPointsIndexes(this float[,] distances)
+    public static (int, int) MaxDistancedPointsIndexes(this float[,] distances) //TODO: Заменить на взаимодействие с MathPoints
     {
         (int, int) result = new();
         var maxDistance = 0.0f;
@@ -33,7 +33,7 @@ public static class Extensions
         
     }
 
-    public static int MaxDistancedPointIndex(this float[,] distances, List<int> indexes)
+    public static int MaxDistancedPointIndex(this float[,] distances, List<int> indexes) //TODO: Заменить на взаимодействие с MathPoints
     {
         var result = 0;
         var maxDistance = 0.0f;
@@ -43,6 +43,17 @@ public static class Extensions
             if (sum < maxDistance || indexes.Contains(i)) continue;
             result = i;
             maxDistance = sum;
+        }
+        return result;
+        
+    }
+
+    public static Dictionary<Cluster, (IPoint, IPoint)> ToControlPointsDictionary(this Cluster[] clusters)
+    {
+        Dictionary<Cluster, (IPoint, IPoint)> result = [];
+        foreach (var cluster in clusters)
+        {
+            result.Add(cluster, new());   
         }
         return result;
         
