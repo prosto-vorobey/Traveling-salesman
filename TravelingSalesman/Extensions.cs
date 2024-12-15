@@ -58,5 +58,7 @@ public static class Extensions
         return result;
         
     }
+
+    public static Cluster[] ToClusters(this List<IPoint> points) => [.. points.Select(point => point.ToCluster())];
     
 }

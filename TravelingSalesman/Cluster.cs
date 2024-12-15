@@ -6,6 +6,9 @@ public record Cluster(IPoint InitPoint) : IPoint
 
     public float X { get; private set; } = InitPoint.X;
     public float Y { get; private set; } = InitPoint.Y;
+
+    public Cluster? ToCluster() => this;
+
     public IReadOnlyList<IPoint> Points => _points;
     
     public void AddPoint(IPoint point)
