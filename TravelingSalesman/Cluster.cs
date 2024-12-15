@@ -6,14 +6,15 @@ public record Cluster(IPoint InitPoint) : IPoint
 
     public float X { get; private set; } = InitPoint.X;
     public float Y { get; private set; } = InitPoint.Y;
-
+    public IReadOnlyList<IPoint> Points => _points;
+    
     public void AddPoint(IPoint point)
     {
         _points.Add(point);
         UpdateCenterMass();
 
     }
-
+    
     private void UpdateCenterMass()
     {
         X = _points.Sum(clusterPoint => clusterPoint.X) / _points.Count;
