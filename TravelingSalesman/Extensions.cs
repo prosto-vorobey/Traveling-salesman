@@ -79,4 +79,24 @@ public static class Extensions
 
     }
     
+    public static (IPoint?, IPoint?) SelectNearestPoints(this List<IPoint> points1, List<IPoint> points2)
+    {
+        (IPoint?, IPoint?) result = new();
+        var minDistance = float.MaxValue;
+        foreach (var point1 in points1)
+        {
+            foreach (var point2 in points2)
+            {
+                if (MathPoints.GetDistance(point1, point2) > minDistance) continue;
+                minDistance = MathPoints.GetDistance(point1, point2);
+                result = (point1, point2);
+            }
+        }
+        return result;
+
+    }
+
+    public static List<IPoint> WithOut(this IReadOnlyList<IPoint> points, params IPoint[] withoutPoints)
+        => [.. points.Where(point => !withoutPoints.Contains(point))];
+
 }

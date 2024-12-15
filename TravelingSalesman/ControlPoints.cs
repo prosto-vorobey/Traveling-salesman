@@ -9,36 +9,41 @@ public partial class BetweenClustersPriorityRecovery
 
         public void Search()
         {
-            AddControlPoints(clusters.Last(), clusters.First());
+            AddToControlPoints(clusters.Last(), clusters.First());
             for (var i = 0; i < clusters.Length - 1; i++)
             {
-                AddControlPoints(clusters[i], clusters[i + 1]);
+                AddToControlPoints(clusters[i], clusters[i + 1]);
             }
         }
 
         public List<IPoint> GetWayIntoCluster(Cluster cluster)
-            => new GreedyAlgorithm(GetPointsWithoutControl(cluster), GetStartPoint(cluster), GetEndPoint(cluster)).Search(); //TODO: Добавить проверки
-
-        private void AddControlPoints(Cluster lastCluster, Cluster currentCluster) //TODO: Добавить проверки
         {
-            IPoint? endPoint1 = null, startPoint2 = null;
-            var minDistance = float.MaxValue;
-            foreach (var point1 in lastCluster.Points)
+            if (GetPointsWithoutControl(cluster).Count != 0)
             {
-                foreach (var point2 in currentCluster.Points)
-                {
-                    if (MathPoints.GetDistance(point1, point2) > minDistance) continue;
-                    minDistance = MathPoints.GetDistance(point1, point2);
-                    (endPoint1, startPoint2) = (point1, point2);
-                }
+                return new GreedyAlgorithm(GetPointsWithoutControl(cluster), 
+                    GetStartPoint(cluster), GetEndPoint(cluster)).Search();
             }
+            return GetStartPoint(cluster) == GetEndPoint(cluster)
+                ? [GetStartPoint(cluster)]
+                : [GetStartPoint(cluster), GetStartPoint(cluster)];
+            
+        }
 
-            _controlPoints[lastCluster] = new(_controlPoints[lastCluster].StartPoint, endPoint1);
-            _controlPoints[currentCluster] = new(startPoint2, _controlPoints[lastCluster].EndPoint);
+        private void AddToControlPoints(Cluster lastCluster, Cluster currentCluster)
+        {
+            (IPoint? EndPoint, IPoint? StartPoint) points 
+                = GetPointsWithoutControl(lastCluster).SelectNearestPoints(GetPointsWithoutControl(currentCluster));
+            points.EndPoint ??= lastCluster.InitPoint;
+            points.StartPoint ??= currentCluster.InitPoint;
+            _controlPoints[lastCluster] 
+                = new(_controlPoints[lastCluster].StartPoint, points.EndPoint);
+            _controlPoints[currentCluster] 
+                = new(points.StartPoint, _controlPoints[currentCluster].EndPoint);
+            
         }
 
         private List<IPoint> GetPointsWithoutControl(Cluster cluster)
-            => [.. cluster.Points.Where(point => point != GetStartPoint(cluster) && point != GetEndPoint(cluster))];
+            => cluster.Points.WithOut(GetStartPoint(cluster), GetEndPoint(cluster));
         
         private IPoint GetStartPoint(Cluster cluster) => _controlPoints[cluster].StartPoint;
         

@@ -2,7 +2,7 @@
 
 public class GreedyAlgorithm(List<IPoint> points, IPoint startPoint, IPoint endPoint) : ISearcher
 {
-    private readonly List<IPoint> _points = [..points];
+    private readonly List<IPoint> _points = [..points]; //TODO: посмотреть, не будет ли проблем без клонирования
     private readonly List<IPoint> _pointWay = [startPoint];
     
     public List<IPoint> Search()
