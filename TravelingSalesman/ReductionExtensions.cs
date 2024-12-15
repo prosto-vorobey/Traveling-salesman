@@ -10,6 +10,7 @@ public static class ReductionExtensions
         {
             foreach (var point2 in points)
             {
+                if (point1 == point2) continue;
                 if (MathPoints.GetDistance(point1, point2) < maxDistance) continue;
                 result = (point1, point2);
                 maxDistance = MathPoints.GetDistance(point1, point2);

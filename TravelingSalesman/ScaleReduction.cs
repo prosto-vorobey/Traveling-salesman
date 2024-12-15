@@ -19,7 +19,7 @@ public class ScaleReduction(IPoint[] points, int scale, IChoiceClusterStrategy c
     private Cluster[] Clustering()
     {
         var result = new ClusteringSplitter([.._points], CountClusters).Split();
-        foreach (var point in _points)
+        foreach (var point in _points.WithOut([.. result.Select(cluster => cluster.InitPoint)]))
         {
             choiceClusterStrategy.Choice(point, result).AddPoint(point);
         }

@@ -2,7 +2,9 @@
 
 public static class Extensions
 {
-    public static List<IPoint> WithOut(this IReadOnlyList<IPoint> points, params IPoint[] withoutPoints)
+
+    
+    public static List<IPoint> WithOut(this IEnumerable<IPoint> points, params IPoint[] withoutPoints)
         => [.. points.Where(point => !withoutPoints.Contains(point))];
     
     public static List<IPoint> Swap(this List<IPoint> points, int index1, int index2)
