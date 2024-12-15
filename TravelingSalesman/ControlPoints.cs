@@ -17,7 +17,7 @@ public partial class BetweenClustersPriorityRecovery
         }
 
         public List<IPoint> GetWayIntoCluster(Cluster cluster)
-            => new GreedyAlgorithm([..cluster.Points], GetStartPoint(cluster), GetEndPoint(cluster)).GetWay();
+            => new GreedyAlgorithm(GetPointsWithoutControl(cluster), GetStartPoint(cluster), GetEndPoint(cluster)).Search(); //TODO: Добавить проверки
 
         private void AddControlPoints(Cluster lastCluster, Cluster currentCluster) //TODO: Добавить проверки
         {
@@ -37,7 +37,11 @@ public partial class BetweenClustersPriorityRecovery
             _controlPoints[currentCluster] = new(startPoint2, _controlPoints[lastCluster].EndPoint);
         }
 
+        private List<IPoint> GetPointsWithoutControl(Cluster cluster)
+            => [.. cluster.Points.Where(point => point != GetStartPoint(cluster) && point != GetEndPoint(cluster))];
+        
         private IPoint GetStartPoint(Cluster cluster) => _controlPoints[cluster].StartPoint;
+        
         private IPoint GetEndPoint(Cluster cluster) => _controlPoints[cluster].EndPoint;
         
     }

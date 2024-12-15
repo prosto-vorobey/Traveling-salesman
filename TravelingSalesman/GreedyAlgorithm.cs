@@ -1,17 +1,21 @@
 ﻿namespace travelingSalesman;
 
-public class GreedyAlgorithm(IPoint[] points, IPoint startPoint, IPoint endPoint)
+public class GreedyAlgorithm(List<IPoint> points, IPoint startPoint, IPoint endPoint) : ISearcher
 {
-    private readonly List<IPoint> _points = [.. points.Where(point => point != startPoint && point != endPoint)];
+    private readonly List<IPoint> _points = [..points];
     private readonly List<IPoint> _pointWay = [startPoint];
     
-    public List<IPoint> GetWay()
+    public List<IPoint> Search()
     {
-        while (_points.Count > 0)
+        if (_pointWay.Count > 1)
         {
-            _pointWay.Add(GetNearestPoint());
+            while (_points.Count > 0)
+            {
+                _pointWay.Add(GetNearestPoint());
+            }
+            _pointWay.Add(endPoint);
+            
         }
-        _pointWay.Add(endPoint);
         return _pointWay;
         
     }
