@@ -4,7 +4,7 @@ public class BruteForce(List<IPoint> initPoints) : ISearcher
 {
     private readonly List<IPoint> _bestWay = [..initPoints];
     private float _bestLengthWay = initPoints.GetLengthWay();
-    
+
     public List<IPoint> Search()
     {
         RecursivelySearch(_bestWay, 0);
@@ -12,13 +12,13 @@ public class BruteForce(List<IPoint> initPoints) : ISearcher
 
     }
 
-    private void RecursivelySearch(List<IPoint> points, int startIndex) //TODO: Поправить логику алгоритма. Считает неправильно
+    private void RecursivelySearch(List<IPoint> points, int startIndex)
     {
         for (var i = startIndex; i < points.Count - 1; i++)
         {
             for (var j = i + 1; j < points.Count; j++)
             {
-                CheckNewWay(points, startIndex, j);
+                CheckNewWay(points, i, j);
             }
         }
         
