@@ -25,7 +25,7 @@ public partial class BetweenClustersPriorityRecovery
             }
             return GetStartPoint(cluster) == GetEndPoint(cluster)
                 ? [GetStartPoint(cluster)]
-                : [GetStartPoint(cluster), GetStartPoint(cluster)];
+                : [GetStartPoint(cluster), GetEndPoint(cluster)];
             
         }
 
