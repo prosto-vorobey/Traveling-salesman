@@ -1,6 +1,6 @@
 namespace travelingSalesman;
 
-public record Point(float X, float Y) : IPoint
+public record Point(double X, double Y) : IPoint
 {
     public Cluster? ToCluster() => null;
 

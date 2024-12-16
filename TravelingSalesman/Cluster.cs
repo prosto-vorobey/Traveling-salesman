@@ -4,8 +4,8 @@ public record Cluster(IPoint InitPoint) : IPoint
 {
     private readonly List<IPoint> _points = [InitPoint];
 
-    public float X { get; private set; } = InitPoint.X;
-    public float Y { get; private set; } = InitPoint.Y;
+    public double X { get; private set; } = InitPoint.X;
+    public double Y { get; private set; } = InitPoint.Y;
 
     public Cluster? ToCluster() => this;
 

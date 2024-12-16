@@ -2,8 +2,8 @@ namespace travelingSalesman;
 
 public interface IPoint
 {
-    float X {get;}
-    float Y {get;}
+    double X {get;}
+    double Y {get;}
 
     Cluster? ToCluster();
 
