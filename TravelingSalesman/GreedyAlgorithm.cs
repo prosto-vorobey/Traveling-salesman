@@ -7,7 +7,7 @@ public class GreedyAlgorithm(List<IPoint> points, IPoint startPoint, IPoint endP
     
     public List<IPoint> Search()
     {
-        if (_pointWay.Count > 1)
+        if (_pointWay.Count == 1)
         {
             while (_points.Count > 0)
             {
