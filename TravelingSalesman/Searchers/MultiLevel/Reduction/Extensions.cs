@@ -1,6 +1,4 @@
-﻿using travelingSalesman.points;
-
-namespace travelingSalesman.searchers.multiLevel.reduction;
+﻿namespace travelingSalesman.searchers.multiLevel.reduction;
 
 public static class Extensions
 {

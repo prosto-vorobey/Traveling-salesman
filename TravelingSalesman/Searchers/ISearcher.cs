@@ -1,4 +1,4 @@
-﻿using travelingSalesman.points;
+﻿global using travelingSalesman.points;
 
 namespace travelingSalesman.searchers;
 

@@ -1,6 +1,4 @@
-﻿using travelingSalesman.points;
-
-namespace travelingSalesman.searchers;
+﻿namespace travelingSalesman.searchers;
 
 public class BruteForce(List<IPoint> initPoints) : ISearcher
 {

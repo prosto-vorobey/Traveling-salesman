@@ -1,6 +1,4 @@
-﻿using travelingSalesman.points;
-
-namespace travelingSalesman.searchers.multiLevel.recovery.strategies;
+﻿namespace travelingSalesman.searchers.multiLevel.recovery.strategies;
 
 public interface IRecoveryStrategy
 {

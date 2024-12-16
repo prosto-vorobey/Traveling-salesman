@@ -1,6 +1,4 @@
-﻿using travelingSalesman.points;
-
-namespace travelingSalesman.searchers.multiLevel.reduction.strategies.choiceCluster;
+﻿namespace travelingSalesman.searchers.multiLevel.reduction.strategies.choiceCluster;
 
 public interface IChoiceClusterStrategy
 {

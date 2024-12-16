@@ -1,6 +1,4 @@
-﻿using travelingSalesman.points;
-
-namespace travelingSalesman.searchers.multiLevel.recovery;
+﻿namespace travelingSalesman.searchers.multiLevel.recovery;
 
 public static class Extensions
 {

@@ -1,6 +1,4 @@
-﻿using travelingSalesman.points;
-
-namespace  travelingSalesman.searchers.multiLevel.reduction.strategies;
+﻿namespace  travelingSalesman.searchers.multiLevel.reduction.strategies;
 
 public interface IReductionStrategy
 {

@@ -1,6 +1,4 @@
-﻿using travelingSalesman.points;
-
-namespace travelingSalesman;
+﻿namespace travelingSalesman;
 
 public static class MathPoints
 {

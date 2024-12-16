@@ -1,4 +1,3 @@
-using travelingSalesman.points;
 using travelingSalesman.searchers.multiLevel.recovery;
 using travelingSalesman.searchers.multiLevel.recovery.strategies;
 using travelingSalesman.searchers.multiLevel.reduction.strategies;

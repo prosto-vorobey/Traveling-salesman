@@ -1,5 +1,4 @@
-﻿using travelingSalesman.points;
-using travelingSalesman.searchers.multiLevel.reduction.strategies.choiceCluster;
+﻿using travelingSalesman.searchers.multiLevel.reduction.strategies.choiceCluster;
 
 namespace travelingSalesman.searchers.multiLevel.reduction.strategies;
 

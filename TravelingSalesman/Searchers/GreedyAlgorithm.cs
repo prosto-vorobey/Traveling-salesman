@@ -1,6 +1,4 @@
-﻿using travelingSalesman.points;
-
-namespace travelingSalesman.searchers;
+﻿namespace travelingSalesman.searchers;
 
 public class GreedyAlgorithm(List<IPoint> points, IPoint startPoint, IPoint endPoint) : ISearcher
 {
