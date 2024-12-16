@@ -1,4 +1,4 @@
-namespace travelingSalesman;
+namespace travelingSalesman.points;
 
 public interface IPoint
 {

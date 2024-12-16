@@ -1,9 +1,9 @@
-﻿namespace travelingSalesman;
+﻿using travelingSalesman.points;
+
+namespace travelingSalesman;
 
 public static class Extensions
 {
-
-    
     public static List<IPoint> WithOut(this IEnumerable<IPoint> points, params IPoint[] withoutPoints)
         => [.. points.Where(point => !withoutPoints.Contains(point))];
     

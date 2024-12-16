@@ -1,4 +1,7 @@
-﻿namespace travelingSalesman;
+﻿using travelingSalesman.points;
+using travelingSalesman.searchers.multiLevel.reduction.strategies.choiceCluster;
+
+namespace travelingSalesman.searchers.multiLevel.reduction.strategies;
 
 public class ScaleReduction(IPoint[] points, int scale, IChoiceClusterStrategy choiceClusterStrategy) : IReductionStrategy
 {

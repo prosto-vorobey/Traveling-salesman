@@ -1,8 +1,9 @@
 ﻿using System.Globalization;
+using travelingSalesman.points;
 
-namespace travelingSalesman;
+namespace travelingSalesman.dataReader;
 
-public class DataRider(string path)
+public class DataReader(string path)
 {
     public IPoint[] GetPoints() => [.. File.ReadAllLines(path).Select(line => GetPoint(line.Split(' ')))];
 

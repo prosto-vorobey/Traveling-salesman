@@ -1,4 +1,4 @@
-namespace travelingSalesman;
+namespace travelingSalesman.points;
 
 public record Cluster(IPoint InitPoint) : IPoint
 {

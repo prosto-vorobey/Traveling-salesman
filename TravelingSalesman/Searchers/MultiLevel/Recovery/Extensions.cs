@@ -1,6 +1,8 @@
-﻿namespace travelingSalesman;
+﻿using travelingSalesman.points;
 
-public static class RecoveryExtensions
+namespace travelingSalesman.searchers.multiLevel.recovery;
+
+public static class Extensions
 {
     public static Cluster[] ToClusters(this List<IPoint> points) => [.. points.Select(point => point.ToCluster())];
     

@@ -1,4 +1,9 @@
-namespace travelingSalesman;
+using travelingSalesman.points;
+using travelingSalesman.searchers.multiLevel.recovery;
+using travelingSalesman.searchers.multiLevel.recovery.strategies;
+using travelingSalesman.searchers.multiLevel.reduction.strategies;
+
+namespace travelingSalesman.searchers.multiLevel;
 
 public class MultiLevelSearcher(IReductionStrategy reductionStrategy, IRecoveryStrategy recoveryStrategy) : ISearcher
 {

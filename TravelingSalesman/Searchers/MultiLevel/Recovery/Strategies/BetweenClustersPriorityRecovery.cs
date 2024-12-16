@@ -1,4 +1,6 @@
-﻿namespace travelingSalesman;
+﻿using travelingSalesman.points;
+
+namespace travelingSalesman.searchers.multiLevel.recovery.strategies;
 
 public partial class BetweenClustersPriorityRecovery : IRecoveryStrategy
 {

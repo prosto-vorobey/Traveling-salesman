@@ -1,4 +1,6 @@
-﻿namespace travelingSalesman;
+﻿using travelingSalesman.points;
+
+namespace  travelingSalesman.searchers.multiLevel.reduction.strategies.choiceCluster;
 
 public class StaticChoicer : IChoiceClusterStrategy
 {

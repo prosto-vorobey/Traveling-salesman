@@ -1,6 +1,8 @@
-﻿namespace travelingSalesman;
+﻿using travelingSalesman.points;
 
-public static class ReductionExtensions
+namespace travelingSalesman.searchers.multiLevel.reduction;
+
+public static class Extensions
 {
     public static (IPoint, IPoint) MaxDistancedPoints(this IPoint[] points)
     {
